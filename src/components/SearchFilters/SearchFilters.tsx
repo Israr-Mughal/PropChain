@@ -15,7 +15,7 @@ export const SearchFilters: React.FC<SearchFiltersProps> = ({
   showFilters,
   onToggleFilters
 }) => {
-  const handleFilterChange = (key: keyof PropertyFilters, value: any) => {
+  const handleFilterChange = (key: keyof PropertyFilters, value: string | number | undefined) => {
     onFiltersChange({
       ...filters,
       [key]: value === '' ? undefined : value

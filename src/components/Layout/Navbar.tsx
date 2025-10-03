@@ -1,19 +1,15 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Search, Heart, User, Wallet } from 'lucide-react';
+import { Home } from 'lucide-react';
+import { ConnectWalletButton } from '../Wallet';
 
-interface NavbarProps {
-  onConnectWallet: () => void;
-  walletConnected: boolean;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected }) => {
+export const Navbar: React.FC = () => {
   const location = useLocation();
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 transition-all duration-300">
+    <nav className="bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40 transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
@@ -71,19 +67,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onConnectWallet, walletConnected
           </div>
 
           <div className="flex items-center space-x-4">
-            <button
-              onClick={onConnectWallet}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
-                walletConnected
-                  ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                  : 'bg-gradient-to-r from-blue-600 to-emerald-500 text-white hover:from-blue-700 hover:to-emerald-600 shadow-lg hover:shadow-xl transform hover:scale-105'
-              }`}
-            >
-              <Wallet className="w-4 h-4" />
-              <span className="hidden sm:block">
-                {walletConnected ? 'Wallet Connected' : 'Connect Wallet'}
-              </span>
-            </button>
+            <ConnectWalletButton 
+              variant="primary"
+              size="md"
+              showDropdown={true}
+            />
           </div>
         </div>
       </div>
